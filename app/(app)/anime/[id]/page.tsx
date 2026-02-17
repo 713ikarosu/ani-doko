@@ -42,13 +42,13 @@ export default async function AnimeDetailPage({
     <div className="mx-auto max-w-4xl">
       <div className="flex flex-col gap-8 sm:flex-row">
         {/* カバー画像 */}
-        <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-xl shadow-md sm:w-56">
+        <div className="relative aspect-[3/4] w-full shrink-0 overflow-hidden rounded-xl shadow-md sm:w-64 lg:w-72">
           {anime.coverImage ? (
             <Image
               src={anime.coverImage}
               alt={anime.titleJa}
               fill
-              sizes="(max-width: 640px) 100vw, 224px"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 256px, 288px"
               className="object-cover"
               priority
             />
@@ -61,7 +61,9 @@ export default async function AnimeDetailPage({
 
         {/* 詳細情報 */}
         <div className="flex-1">
-          <h1 className="text-2xl font-bold tracking-tight">{anime.titleJa}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+            {anime.titleJa}
+          </h1>
           {anime.titleEn && (
             <p className="mt-1 text-muted-foreground">{anime.titleEn}</p>
           )}
@@ -100,8 +102,8 @@ export default async function AnimeDetailPage({
 
           {anime.synopsis && (
             <>
-              <Separator className="my-4" />
-              <p className="text-sm leading-relaxed text-muted-foreground">
+              <Separator className="my-5" />
+              <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {anime.synopsis}
               </p>
             </>
@@ -110,7 +112,7 @@ export default async function AnimeDetailPage({
       </div>
 
       {/* 配信サービス一覧 */}
-      <Card className="mt-10 border-border/50">
+      <Card className="mt-10 border-border/50 dark:border-border/40">
         <CardHeader>
           <CardTitle className="text-lg">配信サービス</CardTitle>
         </CardHeader>
@@ -126,7 +128,7 @@ export default async function AnimeDetailPage({
                 .map((s) => (
                   <div
                     key={s.service.id}
-                    className="flex items-center justify-between rounded-xl border border-border/50 p-4 transition-colors hover:bg-accent/50"
+                    className="flex items-center justify-between rounded-xl border border-border/50 p-4 transition-colors hover:bg-accent/50 dark:border-border/40 dark:hover:bg-accent/30"
                   >
                     <div>
                       <StreamingBadge name={s.service.name} />
@@ -141,7 +143,7 @@ export default async function AnimeDetailPage({
                         href={s.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+                        className="rounded-full bg-primary px-4 py-1.5 text-sm font-medium text-primary-foreground transition-all hover:opacity-90 active:scale-95"
                       >
                         視聴する
                       </a>

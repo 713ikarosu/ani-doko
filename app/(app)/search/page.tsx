@@ -25,10 +25,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   if (!q) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-center">
-        <Search className="mb-4 h-12 w-12 text-muted-foreground/40" />
+      <div className="flex flex-col items-center justify-center py-32 text-center">
+        <Search className="mb-6 h-16 w-16 text-muted-foreground/30" />
         <p className="text-lg font-medium text-muted-foreground">
           検索キーワードを入力してください
+        </p>
+        <p className="mt-2 text-sm text-muted-foreground/60">
+          アニメのタイトルで検索できます
         </p>
       </div>
     );
@@ -54,13 +57,13 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   if (result.data.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-24 text-center">
-        <Search className="mb-4 h-12 w-12 text-muted-foreground/40" />
+      <div className="flex flex-col items-center justify-center py-32 text-center">
+        <Search className="mb-6 h-16 w-16 text-muted-foreground/30" />
         <p className="text-lg font-medium">
           「{q}」に一致するアニメが見つかりませんでした
         </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          別のキーワードで検索してみてください
+        <p className="mt-2 text-sm text-muted-foreground/60">
+          別のキーワードや、正式なタイトルで検索してみてください
         </p>
       </div>
     );

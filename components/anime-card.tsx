@@ -11,7 +11,7 @@ interface AnimeCardProps {
 export function AnimeCard({ anime }: AnimeCardProps) {
   return (
     <Link href={`/anime/${anime.id}`}>
-      <Card className="group overflow-hidden border-border/50 transition-all duration-200 hover:shadow-lg hover:scale-[1.02]">
+      <Card className="group overflow-hidden border-border/50 transition-all duration-300 ease-out hover:shadow-xl hover:shadow-primary/5 hover:scale-[1.02] dark:border-border/40 dark:hover:border-border/60">
         <div className="relative aspect-[3/4] overflow-hidden">
           {anime.coverImage ? (
             <Image

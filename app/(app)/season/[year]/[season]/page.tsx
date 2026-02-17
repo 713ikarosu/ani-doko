@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Calendar } from "lucide-react";
 import { getSeasonAnime } from "@/lib/db/queries";
 import { AnimeCard } from "@/components/anime-card";
+import { SeasonNav } from "@/components/season-nav";
 import { formatSeason, parsePaginationParams } from "@/lib/utils";
 import type { Season } from "@/types";
 
@@ -43,18 +45,25 @@ export default async function SeasonPage({
 
   return (
     <div>
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">
-          {formatSeason(year, season)}アニメ
-        </h1>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {result.pagination.total}件
-        </p>
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight">
+            {formatSeason(year, season)}アニメ
+          </h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {result.pagination.total}件
+          </p>
+        </div>
+        <SeasonNav year={year} season={season} />
       </div>
       {result.data.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-24 text-center">
+        <div className="flex flex-col items-center justify-center py-32 text-center">
+          <Calendar className="mb-6 h-16 w-16 text-muted-foreground/30" />
           <p className="text-lg font-medium text-muted-foreground">
             このクールのアニメ情報はまだ登録されていません
+          </p>
+          <p className="mt-2 text-sm text-muted-foreground/60">
+            データが追加されるまでお待ちください
           </p>
         </div>
       ) : (
