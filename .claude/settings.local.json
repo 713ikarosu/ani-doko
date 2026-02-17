@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C /Users/hirokatsu/git/ani-doko log --oneline -10)",
+      "Bash(git -C /Users/hirokatsu/git/ani-doko log --oneline --all)",
+      "Bash(node --version:*)",
+      "Bash(npm --version:*)",
+      "Bash(npx --version)",
+      "Bash(npm view:*)",
+      "Bash(npx create-next-app@15:*)"
+    ]
+  }
+}
